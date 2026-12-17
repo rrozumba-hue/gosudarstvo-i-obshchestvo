@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Образовательный сайт о взаимосвязи государства и общества, правах человека и формах гражданского участия.">
+  <title>Государство и общество — информационный проект</title>
+  <style>
+    :root{
+      --ink:#17243a;--muted:#617089;--paper:#f5f7fb;--white:#fff;
+      --blue:#2855d9;--blue2:#eaf0ff;--teal:#087f78;--line:#e4e9f2;
+      --shadow:0 16px 45px rgba(27,45,82,.09);--radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:800;letter-spacing:-.03em}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:var(--blue);color:white;display:grid;place-items:center;font-size:19px}
+    .links{display:flex;align-items:center;gap:22px}.links a{font-size:13px;font-weight:700;color:#526078}
+    .menu-btn{display:none;border:0;background:var(--blue2);color:var(--blue);padding:10px 13px;border-radius:12px;font-weight:800}
+    .hero{padding:76px 0 64px;background:radial-gradient(circle at 82% 18%,#dfe8ff 0,transparent 28%),linear-gradient(135deg,#f8faff,#edf3ff)}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);background:#e8eeff;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-.055em;margin:20px 0}
+    .hero p{font-size:18px;color:#586781;max-width:640px;margin:0 0 27px}
+    .cta{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:white;padding:13px 19px;border-radius:13px;font-weight:800;box-shadow:0 9px 22px rgba(40,85,217,.22)}
+    .cta:hover{color:white;text-decoration:none;transform:translateY(-1px)}
+    .hero-art{min-height:320px;position:relative;display:grid;place-items:center}
+    .orbit{width:280px;height:280px;border:1px solid #cbd7f5;border-radius:50%;display:grid;place-items:center;position:relative}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #b6c7f1;border-radius:50%}
+    .orbit:before{inset:28px}.orbit:after{inset:62px}
+    .core{width:112px;height:112px;border-radius:32px;background:var(--blue);color:white;display:grid;place-items:center;font-size:43px;box-shadow:0 18px 35px #2855d94d;z-index:1}
+    .float{position:absolute;background:white;border:1px solid var(--line);border-radius:16px;padding:12px 15px;box-shadow:var(--shadow);font-size:13px;font-weight:800}
+    .float.one{top:26px;left:0}.float.two{right:-2px;top:95px}.float.three{bottom:24px;left:25px}
+    .float span{display:block;color:var(--muted);font-size:11px;font-weight:600}
+    section{padding:76px 0}
+    .section-head{max-width:700px;margin-bottom:32px}
+    .kicker{color:var(--teal);font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:900}
+    h2{font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-.04em;margin:9px 0 12px}
+    .lead{color:var(--muted);font-size:17px;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 5px 20px rgba(30,48,82,.035)}
+    .card h3{margin:12px 0 8px;font-size:19px;letter-spacing:-.02em}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .ico{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:var(--blue2);font-size:21px}
+    .soft{background:#edf2fb}
+    .rights-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .right{display:flex;gap:15px;background:white;padding:20px;border:1px solid var(--line);border-radius:18px}
+    .right .ico{flex:0 0 43px}
+    .right h3{font-size:16px;margin:0 0 4px}.right p{font-size:13px;color:var(--muted);margin:0}
+    .note{border-left:4px solid var(--teal);background:#e9f6f4;padding:18px 20px;border-radius:0 15px 15px 0;color:#315b59;margin-top:22px}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}
+    .compare .card{padding:27px}
+    .tag{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+    .compare ul{padding-left:19px;color:var(--muted);font-size:14px}
+    .compare li{margin:7px 0}
+    .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}
+    .step{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+    .step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--blue);font-size:12px;font-weight:900;margin-bottom:12px}
+    .step h3{font-size:16px;margin:0 0 7px}.step p{font-size:13px;color:var(--muted);margin:0}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+    .panel{border-radius:var(--radius);padding:27px;background:#172b50;color:white}
+    .panel h3{font-size:22px;margin:0 0 12px}.panel p,.panel li{color:#d5def0;font-size:14px}
+    .panel ul{padding-left:20px}.panel.light{background:white;color:var(--ink);border:1px solid var(--line)}
+    .panel.light p,.panel.light li{color:var(--muted)}
+    .sources{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .source{background:white;border:1px solid var(--line);padding:17px 19px;border-radius:15px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+    .source strong{font-size:14px;display:block}.source small{color:var(--muted)}
+    .source a{font-size:13px;font-weight:800;white-space:nowrap}
+    .foot{background:#142440;color:#d9e2f2;padding:35px 0}
+    .foot-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .foot p{margin:4px 0;color:#aab8d0;font-size:12px}
+    .top{position:fixed;right:20px;bottom:20px;background:var(--blue);color:white;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}
+    .top.show{opacity:1;pointer-events:auto}
+    @media(max-width:850px){.links{gap:12px}.links a{font-size:11px}.hero-grid{gap:20px}.grid{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){
+      .wrap{width:min(100% - 28px,560px)}.nav{height:66px}.menu-btn{display:block}
+      .links{display:none;position:absolute;top:66px;left:0;right:0;background:white;padding:15px 22px 20px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+      .links.open{display:flex}.links a{font-size:14px;padding:5px 0}
+      .hero{padding:53px 0 38px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:270px;transform:scale(.88);margin:-8px 0}
+      h1{font-size:46px}.hero p{font-size:16px}
+      section{padding:57px 0}.grid,.rights-grid,.compare,.split,.sources{grid-template-columns:1fr}
+      .flow{grid-template-columns:1fr 1fr}.foot-row{display:block}
+      .source{align-items:flex-start;flex-direction:column;gap:6px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="brand-mark">§</span><span>Государство<br>и общество</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Меню ☰</button>
+    <nav class="links" id="navLinks" aria-label="Основная навигация">
+      <a href="#rights">Права и свободы</a><a href="#concepts">Понятия</a><a href="#forms">Взаимодействие</a><a href="#protection">Защита прав</a><a href="#sources">Источники</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Информационный проект · Обществознание</span>
+        <h1>Государство<br>и общество</h1>
+        <p>Как устроена связь между государством и людьми? Какие права есть у человека и как граждане могут участвовать в общественной жизни? Разбираемся в главных понятиях и механизмах.</p>
+        <a class="cta" href="#concepts">Изучить тему <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Схематичное изображение взаимосвязи государства и общества">
+        <div class="orbit"><div class="core">⚖</div></div>
+        <div class="float one">ГОСУДАРСТВО<span>законы и институты</span></div>
+        <div class="float two">ОБЩЕСТВО<span>люди и объединения</span></div>
+        <div class="float three">ВЗАИМОДЕЙСТВИЕ<span>участие и обратная связь</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="concepts">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">01 · Основы</div><h2>Два элемента одной системы</h2><p class="lead">Государство и общество тесно связаны: государство организует общественную жизнь, а общество влияет на его развитие и деятельность.</p></div>
+      <div class="grid">
+        <article class="card"><div class="ico">🏛️</div><h3>Государство</h3><p>Политическая организация общества, которая управляет страной, устанавливает законы и обеспечивает общественный порядок.</p></article>
+        <article class="card"><div class="ico">👥</div><h3>Общество</h3><p>Исторически сложившаяся совокупность людей, объединённых общими интересами, отношениями и совместной деятельностью.</p></article>
+        <article class="card"><div class="ico">🔄</div><h3>Взаимное влияние</h3><p>Государство принимает решения и устанавливает правила, а граждане участвуют в общественной и политической жизни и выражают свои интересы.</p></article>
+      </div>
+      <div class="section-head" style="margin:38px 0 18px"><h2 style="font-size:27px">Основные функции</h2></div>
+      <div class="grid">
+        <article class="card"><h3>Функции государства</h3><p>Регулирование общественных отношений, защита прав граждан, обеспечение безопасности и создание условий для развития общества.</p></article>
+        <article class="card"><h3>Функции общества</h3><p>Организация совместной жизни, сохранение культурных и нравственных ценностей, взаимодействие социальных групп и участие в решении общественных вопросов.</p></article>
+        <article class="card"><h3>Общий результат</h3><p>Согласованная работа институтов и участие граждан помогают поддерживать законность, устойчивость и развитие общественной жизни.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="rights">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">02 · Права человека</div><h2>Права и свободы человека</h2><p class="lead">Это основные возможности и гарантии, принадлежащие каждому человеку. Государство должно признавать, соблюдать и защищать эти права.</p></div>
+      <div class="rights-grid">
+        <article class="right"><div class="ico">🧭</div><div><h3>Свобода передвижения</h3><p>Возможность перемещаться по территории государства, выбирать место жительства, выезжать из страны и возвращаться в неё с учётом законных ограничений.</p></div></article>
+        <article class="right"><div class="ico">💬</div><div><h3>Свобода слова</h3><p>Право выражать мысли и убеждения устно, письменно и другими способами в рамках закона.</p></div></article>
+        <article class="right"><div class="ico">🗳️</div><div><h3>Участие в управлении</h3><p>Возможность участвовать в управлении государством непосредственно или через избранных представителей.</p></div></article>
+        <article class="right"><div class="ico">🔎</div><div><h3>Право на информацию</h3><p>Возможность законными способами искать, получать и распространять информацию.</p></div></article>
+        <article class="right"><div class="ico">🔐</div><div><h3>Тайна переписки</h3><p>Гарантия конфиденциальности писем, телефонных переговоров и электронных сообщений.</p></div></article>
+        <article class="right"><div class="ico">🧑‍⚖️</div><div><h3>Право на судебную защиту</h3><p>Возможность обратиться в суд, если человек считает, что его права нарушены.</p></div></article>
+      </div>
+      <div class="note"><strong>Важно:</strong> осуществление прав и свобод предполагает уважение прав других людей. Ограничения отдельных прав допустимы только на законных основаниях и в установленном порядке.</div>
+    </div>
+  </section>
+
+  <section id="regimes">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">03 · Политические режимы</div><h2>Как политический режим влияет на права</h2><p class="lead">Степень признания и фактического соблюдения прав может различаться в зависимости от политического режима, правовой системы и работы государственных институтов.</p></div>
+      <div class="compare">
+        <article class="card"><span class="tag">Демократический режим</span><h3>Участие и правовые гарантии</h3><ul><li>Проводятся выборы и существует политическая конкуренция.</li><li>Действует принцип разделения властей.</li><li>Граждане могут участвовать в общественной и политической жизни.</li><li>Предусмотрены механизмы защиты прав и контроля деятельности государственных органов.</li></ul></article>
+        <article class="card"><span class="tag">Недемократические режимы</span><h3>Ограничение политического участия</h3><ul><li>При авторитаризме власть сосредоточена у одного человека или небольшой группы; политическая конкуренция может быть ограничена.</li><li>При тоталитаризме государство стремится к всеобъемлющему контролю над общественной и частной жизнью.</li><li>Свобода слова, деятельность СМИ и возможность выражать несогласие могут существенно ограничиваться.</li></ul></article>
+      </div>
+      <div class="note"><strong>Формальные и реальные права:</strong> наличие права в конституции само по себе ещё не означает, что человек может беспрепятственно пользоваться им на практике. Важны работа государственных институтов, независимость судебной системы и доступность способов защиты.</div>
+    </div>
+  </section>
+
+  <section class="soft" id="examples">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">04 · Примеры</div><h2>Закрепление прав и их защита</h2><p class="lead">В проекте рассматриваются примеры Российской Федерации и КНДР, показывающие различие между формальным закреплением прав и их практической реализацией.</p></div>
+      <div class="split">
+        <article class="panel">
+          <h3>Российская Федерация</h3>
+          <p>Конституция РФ закрепляет основные права и свободы человека и гражданина. В проекте выделены следующие положения:</p>
+          <ul><li>Статья 22 — право на свободу и личную неприкосновенность.</li><li>Статья 23 — неприкосновенность частной жизни и тайна переписки.</li><li>Статья 29 — свобода мысли и слова.</li><li>Статья 32 — участие граждан в управлении государством.</li></ul>
+          <p>В проекте также рассматриваются статьи 127, 137, 138, 141, 144 и 149 УК РФ, устанавливающие ответственность за отдельные нарушения прав.</p>
+        </article>
+        <article class="panel light">
+          <h3>Корейская Народно-Демократическая Республика</h3>
+          <p>В конституции КНДР формально закреплён ряд прав и свобод. Вместе с тем доклад Комиссии ООН по расследованию ситуации в области прав человека в КНДР (2014) указывает на серьёзные расхождения между конституционными гарантиями и положением людей на практике.</p>
+          <p>В докладе рассматривались ограничения свободы выражения мнения и доступа к информации, преследование за религиозную деятельность и другие серьёзные нарушения прав человека.</p>
+          <p><small>Описание основано на материалах доклада Комиссии ООН 2014 года; это не самостоятельная оценка текущей ситуации.</small></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="forms">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">05 · Гражданское участие</div><h2>Формы взаимодействия государства и общества</h2><p class="lead">Граждане не только соблюдают установленные правила, но и могут влиять на принятие решений и развитие страны.</p></div>
+      <div class="flow">
+        <article class="step"><h3>Выборы</h3><p>Граждане участвуют в формировании органов власти и выражают свои предпочтения.</p></article>
+        <article class="step"><h3>Обращения</h3><p>Люди сообщают государственным органам о проблемах, предлагают изменения и просят защитить права.</p></article>
+        <article class="step"><h3>Общественные организации</h3><p>Объединения помогают совместно решать социальные вопросы и защищать общие интересы.</p></article>
+        <article class="step"><h3>Общественные обсуждения</h3><p>Граждане высказывают мнение по вопросам, которые затрагивают жизнь общества.</p></article>
+      </div>
+      <div class="section-head" style="margin:38px 0 18px"><h2 style="font-size:27px">Влияние в обе стороны</h2></div>
+      <div class="grid">
+        <article class="card"><div class="ico">⬇️</div><h3>Государство → общество</h3><p>Законы и решения влияют на образование, здравоохранение, трудовые отношения, социальную поддержку и общественную безопасность.</p></article>
+        <article class="card"><div class="ico">⬆️</div><h3>Общество → государство</h3><p>Выборы, обращения, инициативы и общественные обсуждения помогают учитывать интересы населения.</p></article>
+        <article class="card"><div class="ico">⚖️</div><h3>Правовые ограничения власти</h3><p>Конституционные гарантии, разделение властей и судебная защита призваны препятствовать произвольному использованию власти.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="protection">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">06 · Правовые институты</div><h2>Кто помогает защищать права</h2><p class="lead">Важная часть взаимодействия государства и общества — возможность человека обратиться за защитой своих законных интересов.</p></div>
+      <div class="grid">
+        <article class="card"><div class="ico">⚖️</div><h3>Суды</h3><p>Рассматривают дела и споры, принимают решения по вопросам нарушения закона. Право на судебную защиту закреплено в статье 46 Конституции РФ.</p></article>
+        <article class="card"><div class="ico">🏢</div><h3>Прокуратура</h3><p>Осуществляет надзор за соблюдением Конституции и исполнением законов, в том числе в сфере прав и свобод человека.</p></article>
+        <article class="card"><div class="ico">🛡️</div><h3>Правоохранительные органы</h3><p>В частности, полиция охраняет общественный порядок, предупреждает и пресекает правонарушения.</p></article>
+        <article class="card"><div class="ico">📄</div><h3>Адвокаты</h3><p>Помогают разбираться в правовых вопросах, составлять документы и представлять интересы человека.</p></article>
+        <article class="card"><div class="ico">🤝</div><h3>Уполномоченный по правам человека</h3><p>Рассматривает обращения граждан и содействует восстановлению нарушенных прав в пределах своих полномочий.</p></article>
+        <article class="card"><div class="ico">📚</div><h3>Знание закона</h3><p>Понимание своих прав и доступных правовых механизмов помогает человеку осознанно защищать свои интересы.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="conclusion">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Итог</div><h2>Почему важно взаимодействие</h2></div>
+      <div class="panel">
+        <h3>Государство и общество не существуют изолированно</h3>
+        <p>Государство организует общественную жизнь и обеспечивает правовые условия, а общество влияет на деятельность государства через участие граждан, обращения, общественные объединения и инициативы.</p>
+        <p>Эффективность взаимодействия зависит от соблюдения закона, ответственности государственных органов и реальных возможностей граждан участвовать в общественной и политической жизни.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="sources">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Материалы для изучения</div><h2>Источники и полезные ссылки</h2><p class="lead">Основные документы и материалы, упомянутые в проекте. Для правовых вопросов проверяйте актуальную редакцию документа.</p></div>
+      <div class="sources">
+        <div class="source"><div><strong>Конституция Российской Федерации</strong><small>Министерство юстиции РФ</small></div><a href="https://minjust.gov.ru/ru/documents/8011/" target="_blank" rel="noopener">Открыть ↗</a></div>
+        <div class="source"><div><strong>Уголовный кодекс РФ</strong><small>Министерство юстиции РФ</small></div><a href="https://www.minjust.gov.ru/ru/documents/7612/" target="_blank" rel="noopener">Открыть ↗</a></div>
+        <div class="source"><div><strong>Всеобщая декларация прав человека</strong><small>Организация Объединённых Наций</small></div><a href="https://www.un.org/ru/about-us/universal-declaration-of-human-rights" target="_blank" rel="noopener">Открыть ↗</a></div>
+        <div class="source"><div><strong>Доклад Комиссии ООН по КНДР (2014)</strong><small>Русская версия документа в библиотеке ООН</small></div><a href="https://digitallibrary.un.org/record/766464" target="_blank" rel="noopener">Открыть ↗</a></div>
+        <div class="source"><div><strong>Комиссия по расследованию ситуации в КНДР</strong><small>Управление Верховного комиссара ООН по правам человека</small></div><a href="https://seoul.ohchr.org/en/node/400" target="_blank" rel="noopener">Открыть ↗</a></div>
+        <div class="source"><div><strong>Официальный интернет-портал правовой информации</strong><small>Официальное опубликование правовых актов РФ</small></div><a href="https://pravo.gov.ru/" target="_blank" rel="noopener">Открыть ↗</a></div>
+      </div>
+      <p style="color:var(--muted);font-size:12px;margin-top:18px">Сайт создан на основе учебного проекта «Государство и общество». Информация носит образовательный характер и не заменяет юридическую консультацию.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row"><div><strong>Государство и общество</strong><p>Информационный сайт учебного проекта</p></div><p>© Учебный проект · 2026</p></div>
+</footer>
+<a class="top" id="toTop" href="#home" aria-label="Наверх">↑</a>
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>{
+    const opened=navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',String(opened));
+  });
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+  }));
+  const toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',()=>toTop.classList.toggle('show',window.scrollY>500),{passive:true});
+</script>
+</body>
+</html>
