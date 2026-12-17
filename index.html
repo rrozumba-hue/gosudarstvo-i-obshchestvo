@@ -88,15 +88,52 @@
       .source{align-items:flex-start;flex-direction:column;gap:6px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+    body[data-theme="dark"]{
+      --ink:#e7edf8;--muted:#aab8cf;--paper:#101827;--white:#182438;
+      --blue:#86a5ff;--blue2:#243454;--teal:#66d5c8;--line:#30405a;
+      --shadow:0 16px 45px rgba(0,0,0,.25);
+    }
+    body[data-theme="dark"] header{background:rgba(16,24,39,.94)}
+    body[data-theme="dark"] .brand,body[data-theme="dark"] .links a{color:var(--ink)}
+    body[data-theme="dark"] .menu-btn{background:var(--blue2);color:var(--ink)}
+    body[data-theme="dark"] .hero{background:radial-gradient(circle at 82% 18%,#26395f 0,transparent 28%),linear-gradient(135deg,#151f32,#1a2942)}
+    body[data-theme="dark"] .eyebrow{background:#26395f;color:#b9caff}
+    body[data-theme="dark"] .hero p{color:#bdc9dc}
+    body[data-theme="dark"] .float,body[data-theme="dark"] .card,body[data-theme="dark"] .right,
+    body[data-theme="dark"] .step,body[data-theme="dark"] .source,body[data-theme="dark"] .panel.light{
+      background:#182438;color:var(--ink);border-color:var(--line)}
+    body[data-theme="dark"] .soft{background:#141f31}
+    body[data-theme="dark"] .note{background:#193b3a;color:#c5eeea}
+    body[data-theme="dark"] .panel.light p,body[data-theme="dark"] .panel.light li{color:var(--muted)}
+    body[data-theme="dark"] .panel.light h3{color:var(--ink)}
+    body[data-theme="dark"] .foot{background:#0b1220}
+    body[data-theme="dark"] .links.open{background:#182438;border-color:var(--line)}
+    body[data-theme="dark"] .theme-btn{background:#26395f;color:#e7edf8;border-color:#435779}
+    body[data-theme="dark"] .comparison-table th{background:#243454;color:#e7edf8}
+    body[data-theme="dark"] .comparison-table td{background:#182438;color:#d9e3f2}
+    body[data-theme="dark"] .comparison-table tr:nth-child(even) td{background:#1d2b42}
+    .theme-btn{border:1px solid var(--line);background:var(--blue2);color:var(--ink);border-radius:12px;padding:10px 13px;font:700 12px/1.2 inherit;cursor:pointer;white-space:nowrap}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+    .comparison-table{width:100%;border-collapse:collapse;min-width:720px}
+    .comparison-table th,.comparison-table td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--line)}
+    .comparison-table th{background:#eaf0ff;color:#17243a;font-size:14px}
+    .comparison-table td{background:white;color:#43516a;font-size:14px}
+    .comparison-table tr:nth-child(even) td{background:#f8faff}
+    .comparison-table tr:last-child td{border-bottom:0}
+    .comparison-table td:first-child{font-weight:800;color:var(--ink);min-width:145px}
+    .table-note{font-size:13px;color:var(--muted);margin:14px 0 0}
+    @media(max-width:650px){.theme-btn{padding:9px 10px;font-size:11px}}
+
   </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#home"><span class="brand-mark">§</span><span>Государство<br>и общество</span></a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Меню ☰</button>
+    <div style="display:flex;align-items:center;gap:9px"><button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">🌙 Тёмная тема</button><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Меню ☰</button></div>
     <nav class="links" id="navLinks" aria-label="Основная навигация">
-      <a href="#rights">Права и свободы</a><a href="#concepts">Понятия</a><a href="#forms">Взаимодействие</a><a href="#protection">Защита прав</a><a href="#sources">Источники</a>
+      <a href="#rights">Права и свободы</a><a href="#concepts">Понятия</a><a href="#comparison">Сравнение РФ и КНДР</a><a href="#forms">Взаимодействие</a><a href="#protection">Защита прав</a><a href="#sources">Источники</a>
     </nav>
   </div>
 </header>
@@ -182,9 +219,34 @@
     </div>
   </section>
 
+
+  <section class="soft" id="comparison">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">05 · Сравнение стран</div>
+        <h2>Российская Федерация и КНДР: сравнение прав и свобод</h2>
+        <p class="lead">Таблица сопоставляет конституционные положения РФ и сведения доклада Комиссии ООН о ситуации с правами человека в КНДР (2014). Она показывает различие между формальным закреплением прав и сведениями об их практической реализации.</p>
+      </div>
+      <div class="table-wrap" role="region" aria-label="Сравнительная таблица России и КНДР" tabindex="0">
+        <table class="comparison-table">
+          <thead><tr><th>Критерий</th><th>Российская Федерация</th><th>КНДР</th></tr></thead>
+          <tbody>
+            <tr><td>Закрепление прав</td><td>Конституция РФ закрепляет основные права и свободы. В проекте рассматриваются статьи 22, 23, 29 и 32.</td><td>В конституции КНДР формально закреплён ряд прав и свобод. Доклад Комиссии ООН 2014 года отмечает серьёзные расхождения между гарантиями и положением людей на практике.</td></tr>
+            <tr><td>Свобода слова</td><td>Статья 29 Конституции РФ закрепляет свободу мысли и слова.</td><td>В докладе ООН описаны ограничения свободы выражения мнения.</td></tr>
+            <tr><td>Доступ к информации</td><td>Конституционные гарантии свободы слова и право искать, получать и распространять информацию образуют правовую основу доступа к информации.</td><td>Доклад ООН 2014 года указывает на ограничения доступа к информации.</td></tr>
+            <tr><td>Участие в управлении</td><td>Статья 32 Конституции РФ закрепляет право граждан участвовать в управлении делами государства.</td><td>В рассматриваемом докладе ООН отмечены серьёзные ограничения гражданских свобод; таблица не делает отдельного вывода о конкретных избирательных процедурах.</td></tr>
+            <tr><td>Частная жизнь и переписка</td><td>Статья 23 Конституции РФ закрепляет неприкосновенность частной жизни и тайну переписки.</td><td>В материалах проекта нет сопоставимого подробного описания конституционных норм и их практического применения по этому критерию.</td></tr>
+            <tr><td>Практическая реализация и защита</td><td>Конституция предусматривает правовые гарантии, в том числе судебную защиту. Само наличие нормы не означает, что все права всегда реализуются без проблем.</td><td>Комиссия ООН в докладе 2014 года сообщила о серьёзных нарушениях прав человека и разрыве между формальными гарантиями и практикой.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note"><strong>Важно:</strong> сведения о КНДР в этой таблице основаны на докладе ООН 2014 года и не должны восприниматься как самостоятельная проверка текущей ситуации. Сравнение носит учебный характер и не означает, что практическое соблюдение прав в РФ не требует оценки.</p>
+    </div>
+  </section>
+
   <section id="forms">
     <div class="wrap">
-      <div class="section-head"><div class="kicker">05 · Гражданское участие</div><h2>Формы взаимодействия государства и общества</h2><p class="lead">Граждане не только соблюдают установленные правила, но и могут влиять на принятие решений и развитие страны.</p></div>
+      <div class="section-head"><div class="kicker">06 · Гражданское участие</div><h2>Формы взаимодействия государства и общества</h2><p class="lead">Граждане не только соблюдают установленные правила, но и могут влиять на принятие решений и развитие страны.</p></div>
       <div class="flow">
         <article class="step"><h3>Выборы</h3><p>Граждане участвуют в формировании органов власти и выражают свои предпочтения.</p></article>
         <article class="step"><h3>Обращения</h3><p>Люди сообщают государственным органам о проблемах, предлагают изменения и просят защитить права.</p></article>
@@ -202,7 +264,7 @@
 
   <section class="soft" id="protection">
     <div class="wrap">
-      <div class="section-head"><div class="kicker">06 · Правовые институты</div><h2>Кто помогает защищать права</h2><p class="lead">Важная часть взаимодействия государства и общества — возможность человека обратиться за защитой своих законных интересов.</p></div>
+      <div class="section-head"><div class="kicker">07 · Правовые институты</div><h2>Кто помогает защищать права</h2><p class="lead">Важная часть взаимодействия государства и общества — возможность человека обратиться за защитой своих законных интересов.</p></div>
       <div class="grid">
         <article class="card"><div class="ico">⚖️</div><h3>Суды</h3><p>Рассматривают дела и споры, принимают решения по вопросам нарушения закона. Право на судебную защиту закреплено в статье 46 Конституции РФ.</p></article>
         <article class="card"><div class="ico">🏢</div><h3>Прокуратура</h3><p>Осуществляет надзор за соблюдением Конституции и исполнением законов, в том числе в сфере прав и свобод человека.</p></article>
@@ -246,6 +308,23 @@
 </footer>
 <a class="top" id="toTop" href="#home" aria-label="Наверх">↑</a>
 <script>
+
+  const themeBtn=document.getElementById('themeBtn');
+  const applyTheme=(theme)=>{
+    document.body.dataset.theme=theme;
+    const dark=theme==='dark';
+    themeBtn.setAttribute('aria-pressed',String(dark));
+    themeBtn.textContent=dark?'☀️ Светлая тема':'🌙 Тёмная тема';
+  };
+  let savedTheme=null;
+  try{savedTheme=localStorage.getItem('site-theme')}catch(e){}
+  applyTheme(savedTheme==='dark'?'dark':'light');
+  themeBtn.addEventListener('click',()=>{
+    const next=document.body.dataset.theme==='dark'?'light':'dark';
+    applyTheme(next);
+    try{localStorage.setItem('site-theme',next)}catch(e){}
+  });
+
   const menuBtn=document.getElementById('menuBtn');
   const navLinks=document.getElementById('navLinks');
   menuBtn.addEventListener('click',()=>{
